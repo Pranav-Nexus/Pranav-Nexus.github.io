@@ -7,3 +7,47 @@
 
 
 .home__social-icon, .scrollup { padding: 8px; margin: 4px; display: inline-flex; justify-content: center; align-items: center; min-width: 44px; min-height: 44px; }
+.award-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.8rem; font-size: 0.82rem; font-weight: 600; border-radius: 2rem; background: rgba(77, 181, 255, 0.12); color: #0284c7; border: 1px solid rgba(77, 181, 255, 0.35); transition: all 0.3s ease; }
+.award-badge:hover { transform: translateY(-2px); background: rgba(77, 181, 255, 0.22); border-color: var(--first-color); }
+body.dark-theme .award-badge { color: #38bdf8; background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); }
+.award-badge--gold { background: rgba(245, 158, 11, 0.12); color: #b45309; border-color: rgba(245, 158, 11, 0.35); }
+.award-badge--gold:hover { border-color: #f59e0b; background: rgba(245, 158, 11, 0.22); }
+body.dark-theme .award-badge--gold { color: #fbbf24; background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); }
+.award-badge--purple { background: rgba(147, 51, 234, 0.12); color: #7e22ce; border-color: rgba(147, 51, 234, 0.35); }
+.award-badge--purple:hover { border-color: #a855f7; background: rgba(147, 51, 234, 0.22); }
+body.dark-theme .award-badge--purple { color: #c084fc; background: rgba(147, 51, 234, 0.18); border-color: rgba(147, 51, 234, 0.45); }
+
+/* Envestnet Awards Showcase & Lightbox */
+.envestnet-awards-gallery { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--scroll-bar-color); width: 100%; }
+.awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 0.75rem; }
+.award-card { background: rgba(77, 181, 255, 0.04); border: 1px solid rgba(77, 181, 255, 0.22); border-radius: 0.85rem; padding: 0.85rem; cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); display: flex; flex-direction: column; }
+.award-card:hover { transform: translateY(-4px); border-color: var(--first-color); box-shadow: 0 10px 24px rgba(77, 181, 255, 0.18); background: rgba(77, 181, 255, 0.08); }
+body.dark-theme .award-card { background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(56, 189, 248, 0.2); }
+body.dark-theme .award-card:hover { border-color: #38bdf8; box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25); background: rgba(15, 23, 42, 0.9); }
+.award-card__img-wrap { position: relative; border-radius: 0.5rem; overflow: hidden; height: 140px; background: #0b1320; display: flex; align-items: center; justify-content: center; }
+.award-card__img-wrap img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.35s ease; }
+.award-card:hover .award-card__img-wrap img { transform: scale(1.04); }
+.award-card__overlay { position: absolute; inset: 0; background: rgba(10, 16, 29, 0.72); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.25s ease; color: #fff; gap: 0.35rem; font-size: 0.8rem; font-weight: 500; }
+.award-card:hover .award-card__overlay { opacity: 1; }
+.award-card__overlay i { font-size: 1.5rem; color: #38bdf8; }
+.award-card__meta { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.award-card__badge { align-self: flex-start; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 0.2rem 0.5rem; border-radius: 1rem; }
+.award-card__badge--gold { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+body.dark-theme .award-card__badge--gold { color: #fbbf24; }
+.award-card__badge--blue { background: rgba(2, 132, 199, 0.15); color: #0284c7; }
+body.dark-theme .award-card__badge--blue { color: #38bdf8; }
+.award-card__badge--purple { background: rgba(147, 51, 234, 0.15); color: #7e22ce; }
+body.dark-theme .award-card__badge--purple { color: #c084fc; }
+.award-card__title { font-size: 0.95rem; font-weight: 600; color: var(--title-color); margin: 0; }
+.award-card__desc { font-size: 0.8rem; color: var(--text-color); margin: 0; line-height: 1.4; }
+/* Certificate Lightbox */
+.award-lightbox { position: fixed; inset: 0; background: rgba(10, 16, 29, 0.88); backdrop-filter: blur(10px); z-index: 10001; display: none; align-items: center; justify-content: center; padding: 1.5rem; }
+.award-lightbox.active { display: flex; }
+.award-lightbox__content { position: relative; max-width: 900px; width: 100%; background: var(--container-color); border-radius: 1rem; padding: 1.5rem; box-shadow: 0 25px 60px rgba(0,0,0,0.5); border: 1px solid var(--scroll-bar-color); display: flex; flex-direction: column; align-items: center; max-height: 90vh; overflow-y: auto; }
+.award-lightbox__close { position: absolute; top: 1rem; right: 1rem; background: transparent; border: none; font-size: 2rem; color: var(--title-color); cursor: pointer; line-height: 1; transition: color 0.2s; }
+.award-lightbox__close:hover { color: var(--first-color); }
+.award-lightbox__img { max-width: 100%; max-height: 65vh; object-fit: contain; border-radius: 0.5rem; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+.award-lightbox__title { font-size: 1.2rem; font-weight: 600; color: var(--title-color); margin-top: 1rem; margin-bottom: 0.35rem; text-align: center; }
+.award-lightbox__desc { font-size: 0.9rem; color: var(--text-color); text-align: center; max-width: 650px; line-height: 1.5; }
+
+

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playwright Trace Doctor — AI Trace Diagnostics by Pranav H</title>
+  <meta name="description"
+    content="Playwright Trace Doctor by Pranav H: sub-5ms streaming trace.zip diagnostics, upstream HTTP 4xx/5xx causality correlation, and self-healing Playwright locator fixes for CLI &amp; MCP agents." />
+  <meta name="author" content="Pranav H" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Pranav H Portfolio" />
+  <meta property="og:title" content="Playwright Trace Doctor — AI Trace Diagnostics by Pranav H" />
+  <meta property="og:description"
+    content="One-shot diagnostic and self-healing intelligence engine for Playwright traces (MCP Server &amp; CLI), cutting trace triage to ~3.2ms and under 1.5k tokens." />
+  <meta property="og:url" content="https://pranav-nexus.github.io/projects/playwright-trace-doctor/" />
+  <meta property="og:image" content="https://pranav-nexus.github.io/assets/img/playwright-trace-doctor.webp" />
+  <meta property="og:image:alt" content="Playwright Trace Doctor by Pranav H" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Playwright Trace Doctor — AI Trace Diagnostics by Pranav H" />
+  <meta name="twitter:description"
+    content="One-shot diagnostic and self-healing intelligence engine for Playwright traces (MCP Server &amp; CLI)." />
+  <meta name="twitter:image" content="https://pranav-nexus.github.io/assets/img/playwright-trace-doctor.webp" />
+  <link rel="canonical" href="https://pranav-nexus.github.io/projects/playwright-trace-doctor/" />
+  <link rel="icon" type="image/png" href="../../favicon.png" />
+  <link rel="apple-touch-icon" href="../../favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../../assets/newcss.min.css" />
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
+
+  <style>
+    .project-page { max-width: 920px; margin: 0 auto; padding: 6.5rem 1.5rem 4rem; }
+    .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: var(--small-font-size); color: var(--text-color-light); margin-bottom: 1.5rem; }
+    .breadcrumb a { color: #0369a1; font-weight: 500; }
+    body.dark-theme .breadcrumb a { color: var(--first-color); }
+    .project-hero { background: var(--container-color); border-radius: 1rem; padding: 2rem; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); margin-bottom: 2rem; }
+    .project-hero h1 { font-size: var(--big-font-size); line-height: 1.2; margin-bottom: 0.75rem; }
+    .project-lead { font-size: 1.05rem; line-height: 1.7; color: var(--text-color); margin-bottom: 1.5rem; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .project-banner { width: 100%; max-height: 460px; object-fit: contain; background: #1e293b; border-radius: 0.75rem; display: block; }
+    .project-section { background: var(--container-color); border-radius: 1rem; padding: 1.75rem 2rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); margin-bottom: 1.5rem; }
+    .project-section h2 { font-size: var(--h2-font-size); margin-bottom: 0.9rem; color: var(--title-color); }
+    .project-section p, .project-section li { line-height: 1.7; color: var(--text-color); }
+    .project-list { display: grid; gap: 0.65rem; padding-left: 1.25rem; list-style: disc; }
+    .code-block { background: #0f172a; color: #e2e8f0; padding: 1rem 1.25rem; border-radius: 0.65rem; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; margin-top: 0.75rem; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .metric-card { padding: 1rem 1.15rem; border-radius: 0.75rem; border: 1px solid rgba(77, 181, 255, 0.25); background: rgba(77, 181, 255, 0.05); }
+    .metric-card strong { display: block; color: var(--title-color); margin-bottom: 0.25rem; }
+    .more-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .more-card { display: block; background: var(--container-color); border-radius: 0.85rem; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07); transition: transform 0.25s ease; }
+    .more-card:hover { transform: translateY(-4px); }
+    .more-card h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--title-color); }
+    .more-card p { font-size: 0.85rem; color: var(--text-color); }
+    @media screen and (max-width: 767px) { .project-page { padding: 2rem 1rem 5rem; } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pranav H",
+            "item": "https://pranav-nexus.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Projects",
+            "item": "https://pranav-nexus.github.io/#portfolio"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Playwright Trace Doctor",
+            "item": "https://pranav-nexus.github.io/projects/playwright-trace-doctor/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Playwright Trace Doctor",
+        "description": "One-shot diagnostic and self-healing intelligence engine for Playwright traces (MCP Server & CLI), correlating upstream HTTP 4xx/5xx failures to UI timeouts in under 5ms.",
+        "url": "https://pranav-nexus.github.io/projects/playwright-trace-doctor/",
+        "codeRepository": "https://github.com/Pranav-Nexus/playwright-trace-doctor",
+        "programmingLanguage": "TypeScript",
+        "image": "https://pranav-nexus.github.io/assets/img/playwright-trace-doctor.webp",
+        "author": {
+          "@type": "Person",
+          "@id": "https://pranav-nexus.github.io/#person",
+          "name": "Pranav H",
+          "alternateName": "Pranav Hariharan",
+          "url": "https://pranav-nexus.github.io/"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="../../" class="nav__logo">Pranav H</a>
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list grid">
+          <li class="nav__item"><a href="../../#about" class="nav__link"><i class="uil uil-user nav__icon"></i>About</a></li>
+          <li class="nav__item"><a href="../../#experience" class="nav__link"><i class="uil uil-briefcase-alt nav__icon"></i>Experience</a></li>
+          <li class="nav__item"><a href="../../#portfolio" class="nav__link active-link"><i class="uil uil-folder nav__icon"></i>Projects</a></li>
+          <li class="nav__item"><a href="../../#contact" class="nav__link"><i class="uil uil-message nav__icon"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div class="nav__btns">
+        <i class="uil uil-moon change-theme" id="theme-button"></i>
+      </div>
+    </nav>
+  </header>
+
+  <main class="project-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Pranav H</a>
+      <span>/</span>
+      <a href="../../#portfolio">Projects</a>
+      <span>/</span>
+      <span>Playwright Trace Doctor</span>
+    </nav>
+
+    <article>
+      <header class="project-hero">
+        <h1>Playwright Trace Doctor</h1>
+        <p class="project-lead">
+          The instant MRI for broken web tests. Built by <strong>Pranav H</strong>, Playwright Trace Doctor decodes complex Playwright <code>trace.zip</code> archives into token-budgeted JSON manifests in ~3.2ms—pinpointing whether a failure came from a broken UI locator or an upstream backend HTTP 4xx/5xx crash.
+        </p>
+        <div class="project-actions">
+          <a href="https://github.com/Pranav-Nexus/playwright-trace-doctor" class="button button--flex button--small" target="_blank" rel="noopener">
+            <i class="uil uil-github-alt" style="margin-right: 0.4rem;"></i> GitHub Repository
+          </a>
+          <a href="../../" class="button button--flex button--small button--custom-blue">
+            <i class="uil uil-arrow-left" style="margin-right: 0.4rem;"></i> Back to Portfolio
+          </a>
+        </div>
+        <img width="1200" height="800" src="../../assets/img/playwright-trace-doctor.webp"
+          alt="Playwright Trace Doctor architecture and diagnostic preview" class="project-banner" />
+      </header>
+
+      <section class="project-section">
+        <h2>The Problem Solved</h2>
+        <ul class="project-list">
+          <li><strong>Downstream Casualty Trap:</strong> A Playwright click timeout is frequently triggered by an upstream silent <code>HTTP 500</code> API error rather than a frontend bug. Standard runners report only <code>Timeout 30000ms exceeded</code>.</li>
+          <li><strong>Binary Blindspot for AI Agents:</strong> Coding agents (Antigravity, Cursor, Claude Code) cannot read binary <code>trace.zip</code> files directly and hallucinate fixes from truncated console logs.</li>
+          <li><strong>Tool-Sprawl Elimination:</strong> Instead of 6–10 fragmented MCP calls, Trace Doctor performs one-shot holistic triage via <code>triage_failure</code> within a strict &lt;1.5k-token budget.</li>
+        </ul>
+      </section>
+
+      <section class="project-section">
+        <h2>Architecture &amp; Key Capabilities</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <strong>~3.2ms Avg Latency</strong>
+            In-memory streaming <code>adm-zip</code> parsing across multi-megabyte trace archives.
+          </div>
+          <div class="metric-card">
+            <strong>&lt;1.5k Token Budget</strong>
+            Compact structured manifests vs. 20k–50k tokens from raw JSON trace dumps.
+          </div>
+          <div class="metric-card">
+            <strong>Dual Mode: CLI &amp; MCP</strong>
+            Works as a rich Terminal CLI for CI PRs and a Stdio MCP Server for AI agents.
+          </div>
+          <div class="metric-card">
+            <strong>Self-Healing Fixes</strong>
+            Generates resilient Playwright locator replacements and flags strict-mode violations.
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section">
+        <h2>Quick Start</h2>
+        <p>Wire CI failure autopsy and register the MCP server in one command, or inspect your latest local failure trace:</p>
+        <pre class="code-block"><code># Auto-detect Playwright config, wire CI autopsy &amp; register MCP
+npx playwright-trace-doctor init
+
+# Auto-discover and triage the latest failed trace in test-results/
+npx playwright-trace-doctor --latest
+
+# Direct trace inspection
+npx playwright-trace-doctor path/to/trace.zip</code></pre>
+      </section>
+    </article>
+
+    <section class="project-section">
+      <h2>More Projects by Pranav H</h2>
+      <div class="more-projects">
+        <a href="../mcp-verify/" class="more-card">
+          <h3>MCP Verify</h3>
+          <p>ESLint for AI tools: automated LLM-readiness, JSON Schema contract, and safety linter for MCP servers.</p>
+        </a>
+        <a href="../antigravity-skill-porter/" class="more-card">
+          <h3>Antigravity Skill Porter</h3>
+          <p>Deterministic transpiler porting Claude Code and Cursor skills into Google Antigravity multi-agent plugins.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__bg">
+      <div class="footer__container" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 2rem 0;">
+        <p class="footer__title" style="margin-bottom: 0.25rem;">Pranav H</p>
+        <span class="footer__subtitle">Automation &amp; AI Systems Engineer</span>
+        <p class="footer__copy" style="margin-top: 1rem;">&copy; Copyright : PRANAV H · <a href="../../" style="color: inherit; text-decoration: underline;">pranav-nexus.github.io</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const themeButton = document.getElementById('theme-button');
+      const darkTheme = 'dark-theme';
+      const iconTheme = 'uil-sun';
+      if (localStorage.getItem('selected-theme') === 'dark') {
+        document.body.classList.add(darkTheme);
+        themeButton.classList.add(iconTheme);
+      }
+      themeButton.addEventListener('click', function () {
+        document.body.classList.toggle(darkTheme);
+        themeButton.classList.toggle(iconTheme);
+        localStorage.setItem('selected-theme', document.body.classList.contains(darkTheme) ? 'dark' : 'light');
+      });
+    })();
+  </script>
+</body>
+
+</html>

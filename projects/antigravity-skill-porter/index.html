@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Skill Porter — AI Agent Skill Transpiler by Pranav H</title>
+  <meta name="description"
+    content="Antigravity Skill Porter by Pranav H: deterministic transpiler and optimizer converting Claude Code, Cursor, and Codex skills into native Google Antigravity plugins and parallel subagent workflows." />
+  <meta name="author" content="Pranav H" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Pranav H Portfolio" />
+  <meta property="og:title" content="Antigravity Skill Porter — AI Agent Skill Transpiler by Pranav H" />
+  <meta property="og:description"
+    content="Import, translate, and optimize Claude Code and Cursor SKILL.md workflows into native Google Antigravity multi-agent plugins." />
+  <meta property="og:url" content="https://pranav-nexus.github.io/projects/antigravity-skill-porter/" />
+  <meta property="og:image" content="https://pranav-nexus.github.io/assets/img/antigravity-skill-porter.webp" />
+  <meta property="og:image:alt" content="Antigravity Skill Porter by Pranav H" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Antigravity Skill Porter — AI Agent Skill Transpiler by Pranav H" />
+  <meta name="twitter:description"
+    content="Import, translate, and optimize Claude Code and Cursor SKILL.md workflows into native Google Antigravity multi-agent plugins." />
+  <meta name="twitter:image" content="https://pranav-nexus.github.io/assets/img/antigravity-skill-porter.webp" />
+  <link rel="canonical" href="https://pranav-nexus.github.io/projects/antigravity-skill-porter/" />
+  <link rel="icon" type="image/png" href="../../favicon.png" />
+  <link rel="apple-touch-icon" href="../../favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../../assets/newcss.min.css" />
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
+
+  <style>
+    .project-page { max-width: 920px; margin: 0 auto; padding: 6.5rem 1.5rem 4rem; }
+    .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: var(--small-font-size); color: var(--text-color-light); margin-bottom: 1.5rem; }
+    .breadcrumb a { color: #0369a1; font-weight: 500; }
+    body.dark-theme .breadcrumb a { color: var(--first-color); }
+    .project-hero { background: var(--container-color); border-radius: 1rem; padding: 2rem; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); margin-bottom: 2rem; }
+    .project-hero h1 { font-size: var(--big-font-size); line-height: 1.2; margin-bottom: 0.75rem; }
+    .project-lead { font-size: 1.05rem; line-height: 1.7; color: var(--text-color); margin-bottom: 1.5rem; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .project-banner { width: 100%; max-height: 460px; object-fit: contain; background: #1e293b; border-radius: 0.75rem; display: block; }
+    .project-section { background: var(--container-color); border-radius: 1rem; padding: 1.75rem 2rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); margin-bottom: 1.5rem; }
+    .project-section h2 { font-size: var(--h2-font-size); margin-bottom: 0.9rem; color: var(--title-color); }
+    .project-section p, .project-section li { line-height: 1.7; color: var(--text-color); }
+    .project-list { display: grid; gap: 0.65rem; padding-left: 1.25rem; list-style: disc; }
+    .code-block { background: #0f172a; color: #e2e8f0; padding: 1rem 1.25rem; border-radius: 0.65rem; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; margin-top: 0.75rem; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .metric-card { padding: 1rem 1.15rem; border-radius: 0.75rem; border: 1px solid rgba(77, 181, 255, 0.25); background: rgba(77, 181, 255, 0.05); }
+    .metric-card strong { display: block; color: var(--title-color); margin-bottom: 0.25rem; }
+    .more-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .more-card { display: block; background: var(--container-color); border-radius: 0.85rem; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07); transition: transform 0.25s ease; }
+    .more-card:hover { transform: translateY(-4px); }
+    .more-card h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--title-color); }
+    .more-card p { font-size: 0.85rem; color: var(--text-color); }
+    @media screen and (max-width: 767px) { .project-page { padding: 2rem 1rem 5rem; } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pranav H",
+            "item": "https://pranav-nexus.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Projects",
+            "item": "https://pranav-nexus.github.io/#portfolio"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Antigravity Skill Porter",
+            "item": "https://pranav-nexus.github.io/projects/antigravity-skill-porter/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Antigravity Skill Porter",
+        "description": "Deterministic transpiler and optimizer converting Claude Code, Cursor, and OpenAI skills into native Google Antigravity plugins and parallel subagent workflows.",
+        "url": "https://pranav-nexus.github.io/projects/antigravity-skill-porter/",
+        "codeRepository": "https://github.com/Pranav-Nexus/antigravity-skill-porter",
+        "programmingLanguage": "Python",
+        "image": "https://pranav-nexus.github.io/assets/img/antigravity-skill-porter.webp",
+        "author": {
+          "@type": "Person",
+          "@id": "https://pranav-nexus.github.io/#person",
+          "name": "Pranav H",
+          "alternateName": "Pranav Hariharan",
+          "url": "https://pranav-nexus.github.io/"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="../../" class="nav__logo">Pranav H</a>
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list grid">
+          <li class="nav__item"><a href="../../#about" class="nav__link"><i class="uil uil-user nav__icon"></i>About</a></li>
+          <li class="nav__item"><a href="../../#experience" class="nav__link"><i class="uil uil-briefcase-alt nav__icon"></i>Experience</a></li>
+          <li class="nav__item"><a href="../../#portfolio" class="nav__link active-link"><i class="uil uil-folder nav__icon"></i>Projects</a></li>
+          <li class="nav__item"><a href="../../#contact" class="nav__link"><i class="uil uil-message nav__icon"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div class="nav__btns">
+        <i class="uil uil-moon change-theme" id="theme-button"></i>
+      </div>
+    </nav>
+  </header>
+
+  <main class="project-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Pranav H</a>
+      <span>/</span>
+      <a href="../../#portfolio">Projects</a>
+      <span>/</span>
+      <span>Antigravity Skill Porter</span>
+    </nav>
+
+    <article>
+      <header class="project-hero">
+        <h1>Antigravity Skill Porter</h1>
+        <p class="project-lead">
+          Created by <strong>Pranav H</strong>, Antigravity Skill Porter is a deterministic Python transpiler and optimizer that imports skills from Claude Code, Cursor, and OpenAI workflows and converts them into native Google Antigravity plugins with <code>plugin.json</code> manifests and parallel subagent dispatch.
+        </p>
+        <div class="project-actions">
+          <a href="https://github.com/Pranav-Nexus/antigravity-skill-porter" class="button button--flex button--small" target="_blank" rel="noopener">
+            <i class="uil uil-github-alt" style="margin-right: 0.4rem;"></i> GitHub Repository
+          </a>
+          <a href="../../" class="button button--flex button--small button--custom-blue">
+            <i class="uil uil-arrow-left" style="margin-right: 0.4rem;"></i> Back to Portfolio
+          </a>
+        </div>
+        <img width="1200" height="800" src="../../assets/img/antigravity-skill-porter.webp"
+          alt="Antigravity Skill Porter transpiler by Pranav H" class="project-banner" />
+      </header>
+
+      <section class="project-section">
+        <h2>The Problem Solved</h2>
+        <ul class="project-list">
+          <li><strong>Tool Hallucinations:</strong> External skills hardcode tools like <code>Bash</code>, <code>Read</code>, <code>Glob</code>, <code>Grep</code>, and <code>Edit</code> instead of Antigravity equivalents.</li>
+          <li><strong>Context Blindness:</strong> Legacy skills expect <code>CLAUDE.md</code> instead of <code>GEMINI.md</code>, <code>AGENTS.md</code>, and <code>.agents/rules/</code>.</li>
+          <li><strong>Single-Agent Bottlenecks:</strong> Linear chat loops miss Antigravity's parallel <code>invoke_subagent</code> dispatch and non-blocking Reactive Wakeup.</li>
+        </ul>
+      </section>
+
+      <section class="project-section">
+        <h2>Key Capabilities</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <strong>Direct GitHub Ingestion</strong>
+            Pulls full repos, tree subfolders, multi-skill plugin bundles, or local <code>SKILL.md</code> files.
+          </div>
+          <div class="metric-card">
+            <strong>Deterministic Translation</strong>
+            Maps tool names, rule files, and frontmatter cleanly with <code>--dry-run</code> unified diff previews.
+          </div>
+          <div class="metric-card">
+            <strong>Dual Packaging</strong>
+            Synthesizes <code>plugin.json</code> manifests and installs globally or per-workspace (<code>--workspace</code>).
+          </div>
+          <div class="metric-card">
+            <strong>Multi-Agent Up-Leveling</strong>
+            Detects parallelizable steps and injects subagent batching patterns automatically.
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section">
+        <h2>Quick Start</h2>
+        <p>Preview diffs or port any external skill repository directly into Google Antigravity:</p>
+        <pre class="code-block"><code>git clone https://github.com/Pranav-Nexus/antigravity-skill-porter.git
+cd antigravity-skill-porter
+
+# Preview changes without modifying disk
+python port_skill.py https://github.com/aiwithremy/claude-skills-llm-council --dry-run
+
+# Port and install as a native Antigravity plugin
+python port_skill.py https://github.com/aiwithremy/claude-skills-llm-council</code></pre>
+      </section>
+    </article>
+
+    <section class="project-section">
+      <h2>More Projects by Pranav H</h2>
+      <div class="more-projects">
+        <a href="../playwright-trace-doctor/" class="more-card">
+          <h3>Playwright Trace Doctor</h3>
+          <p>Sub-5ms diagnostic &amp; self-healing intelligence engine for Playwright trace.zip archives.</p>
+        </a>
+        <a href="../mcp-verify/" class="more-card">
+          <h3>MCP Verify</h3>
+          <p>ESLint for AI tools: automated LLM-readiness, JSON Schema contract, and safety linter for MCP servers.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__bg">
+      <div class="footer__container" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 2rem 0;">
+        <p class="footer__title" style="margin-bottom: 0.25rem;">Pranav H</p>
+        <span class="footer__subtitle">Automation &amp; AI Systems Engineer</span>
+        <p class="footer__copy" style="margin-top: 1rem;">&copy; Copyright : PRANAV H · <a href="../../" style="color: inherit; text-decoration: underline;">pranav-nexus.github.io</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const themeButton = document.getElementById('theme-button');
+      const darkTheme = 'dark-theme';
+      const iconTheme = 'uil-sun';
+      if (localStorage.getItem('selected-theme') === 'dark') {
+        document.body.classList.add(darkTheme);
+        themeButton.classList.add(iconTheme);
+      }
+      themeButton.addEventListener('click', function () {
+        document.body.classList.toggle(darkTheme);
+        themeButton.classList.toggle(iconTheme);
+        localStorage.setItem('selected-theme', document.body.classList.contains(darkTheme) ? 'dark' : 'light');
+      });
+    })();
+  </script>
+</body>
+
+</html>

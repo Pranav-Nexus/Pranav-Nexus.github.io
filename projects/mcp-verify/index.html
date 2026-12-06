@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Verify — Model Context Protocol Linter by Pranav H</title>
+  <meta name="description"
+    content="MCP Verify (@pranav-nexus/mcp-verify) by Pranav H: automated LLM-readiness, Ajv JSON Schema contract validation, and safety linter for Model Context Protocol (MCP) servers." />
+  <meta name="author" content="Pranav H" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Pranav H Portfolio" />
+  <meta property="og:title" content="MCP Verify — Model Context Protocol Linter by Pranav H" />
+  <meta property="og:description"
+    content="ESLint for AI tools: validate MCP tool schemas, prompt discoverability, and mutation safeguards in under 3 seconds." />
+  <meta property="og:url" content="https://pranav-nexus.github.io/projects/mcp-verify/" />
+  <meta property="og:image" content="https://pranav-nexus.github.io/assets/img/mcp-verify.webp" />
+  <meta property="og:image:alt" content="MCP Verify Linter by Pranav H" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MCP Verify — Model Context Protocol Linter by Pranav H" />
+  <meta name="twitter:description"
+    content="ESLint for AI tools: validate MCP tool schemas, prompt discoverability, and mutation safeguards in under 3 seconds." />
+  <meta name="twitter:image" content="https://pranav-nexus.github.io/assets/img/mcp-verify.webp" />
+  <link rel="canonical" href="https://pranav-nexus.github.io/projects/mcp-verify/" />
+  <link rel="icon" type="image/png" href="../../favicon.png" />
+  <link rel="apple-touch-icon" href="../../favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://unicons.iconscout.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../../assets/newcss.min.css" />
+  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css" />
+
+  <style>
+    .project-page { max-width: 920px; margin: 0 auto; padding: 6.5rem 1.5rem 4rem; }
+    .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: var(--small-font-size); color: var(--text-color-light); margin-bottom: 1.5rem; }
+    .breadcrumb a { color: #0369a1; font-weight: 500; }
+    body.dark-theme .breadcrumb a { color: var(--first-color); }
+    .project-hero { background: var(--container-color); border-radius: 1rem; padding: 2rem; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); margin-bottom: 2rem; }
+    .project-hero h1 { font-size: var(--big-font-size); line-height: 1.2; margin-bottom: 0.75rem; }
+    .project-lead { font-size: 1.05rem; line-height: 1.7; color: var(--text-color); margin-bottom: 1.5rem; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .project-banner { width: 100%; max-height: 460px; object-fit: contain; background: #1e293b; border-radius: 0.75rem; display: block; }
+    .project-section { background: var(--container-color); border-radius: 1rem; padding: 1.75rem 2rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); margin-bottom: 1.5rem; }
+    .project-section h2 { font-size: var(--h2-font-size); margin-bottom: 0.9rem; color: var(--title-color); }
+    .project-section p, .project-section li { line-height: 1.7; color: var(--text-color); }
+    .project-list { display: grid; gap: 0.65rem; padding-left: 1.25rem; list-style: disc; }
+    .code-block { background: #0f172a; color: #e2e8f0; padding: 1rem 1.25rem; border-radius: 0.65rem; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; margin-top: 0.75rem; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .metric-card { padding: 1rem 1.15rem; border-radius: 0.75rem; border: 1px solid rgba(77, 181, 255, 0.25); background: rgba(77, 181, 255, 0.05); }
+    .metric-card strong { display: block; color: var(--title-color); margin-bottom: 0.25rem; }
+    .more-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .more-card { display: block; background: var(--container-color); border-radius: 0.85rem; padding: 1.25rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07); transition: transform 0.25s ease; }
+    .more-card:hover { transform: translateY(-4px); }
+    .more-card h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--title-color); }
+    .more-card p { font-size: 0.85rem; color: var(--text-color); }
+    @media screen and (max-width: 767px) { .project-page { padding: 2rem 1rem 5rem; } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pranav H",
+            "item": "https://pranav-nexus.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Projects",
+            "item": "https://pranav-nexus.github.io/#portfolio"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "MCP Verify",
+            "item": "https://pranav-nexus.github.io/projects/mcp-verify/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "MCP Verify (@pranav-nexus/mcp-verify)",
+        "description": "Automated LLM-readiness, JSON Schema contract, and safety linter for Model Context Protocol (MCP) servers.",
+        "url": "https://pranav-nexus.github.io/projects/mcp-verify/",
+        "codeRepository": "https://github.com/Pranav-Nexus/mcp-verify",
+        "programmingLanguage": "TypeScript",
+        "image": "https://pranav-nexus.github.io/assets/img/mcp-verify.webp",
+        "author": {
+          "@type": "Person",
+          "@id": "https://pranav-nexus.github.io/#person",
+          "name": "Pranav H",
+          "alternateName": "Pranav Hariharan",
+          "url": "https://pranav-nexus.github.io/"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="../../" class="nav__logo">Pranav H</a>
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list grid">
+          <li class="nav__item"><a href="../../#about" class="nav__link"><i class="uil uil-user nav__icon"></i>About</a></li>
+          <li class="nav__item"><a href="../../#experience" class="nav__link"><i class="uil uil-briefcase-alt nav__icon"></i>Experience</a></li>
+          <li class="nav__item"><a href="../../#portfolio" class="nav__link active-link"><i class="uil uil-folder nav__icon"></i>Projects</a></li>
+          <li class="nav__item"><a href="../../#contact" class="nav__link"><i class="uil uil-message nav__icon"></i>Contact</a></li>
+        </ul>
+      </div>
+      <div class="nav__btns">
+        <i class="uil uil-moon change-theme" id="theme-button"></i>
+      </div>
+    </nav>
+  </header>
+
+  <main class="project-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Pranav H</a>
+      <span>/</span>
+      <a href="../../#portfolio">Projects</a>
+      <span>/</span>
+      <span>MCP Verify</span>
+    </nav>
+
+    <article>
+      <header class="project-hero">
+        <h1>MCP Verify: Model Context Protocol Linter</h1>
+        <p class="project-lead">
+          ESLint for AI tools. Published on npm as <code>@pranav-nexus/mcp-verify</code> by <strong>Pranav H</strong>, MCP Verify audits live Model Context Protocol (MCP) servers over stdio in under 3 seconds—grading LLM-readiness, JSON Schema strictness, and destructive action guardrails before production deployment.
+        </p>
+        <div class="project-actions">
+          <a href="https://github.com/Pranav-Nexus/mcp-verify" class="button button--flex button--small" target="_blank" rel="noopener">
+            <i class="uil uil-github-alt" style="margin-right: 0.4rem;"></i> GitHub Repository
+          </a>
+          <a href="https://www.npmjs.com/package/@pranav-nexus/mcp-verify" class="button button--flex button--small" target="_blank" rel="noopener" style="background: #cb3837; color: #fff;">
+            <i class="uil uil-cube" style="margin-right: 0.4rem;"></i> npm Package
+          </a>
+          <a href="../../" class="button button--flex button--small button--custom-blue">
+            <i class="uil uil-arrow-left" style="margin-right: 0.4rem;"></i> Back to Portfolio
+          </a>
+        </div>
+        <img width="1200" height="800" src="../../assets/img/mcp-verify.webp"
+          alt="MCP Verify schema and safety linter by Pranav H" class="project-banner" />
+      </header>
+
+      <section class="project-section">
+        <h2>Why MCP Servers Fail in Production</h2>
+        <ul class="project-list">
+          <li><strong>Schema Contract Violations:</strong> Missing <code>inputSchema</code>, untyped properties, or <code>required</code> fields omitted from <code>properties</code> break tool invocation.</li>
+          <li><strong>LLM Discoverability Blindness:</strong> Vague tool descriptions or ambiguous parameter names cause models to pass hallucinated inputs or skip the tool altogether.</li>
+          <li><strong>Unguarded Mutations &amp; Context Flooding:</strong> Destructive tools without <code>confirm</code> or <code>dry_run</code> parameters, or unpaginated responses that dump 50k+ tokens into context.</li>
+        </ul>
+      </section>
+
+      <section class="project-section">
+        <h2>Diagnostic Pillars</h2>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <strong>Schema Strictness (SCH)</strong>
+            Validates <code>inputSchema</code> via Ajv, enforces <code>type: "object"</code>, property types, and valid enums.
+          </div>
+          <div class="metric-card">
+            <strong>LLM-Readiness (LLM)</strong>
+            Checks tool name length (&le;64 chars), whitespace-free identifiers, and descriptive guidance.
+          </div>
+          <div class="metric-card">
+            <strong>Safety Guardrails (SEC)</strong>
+            Flags unguarded mutating tools lacking <code>confirm</code>/<code>dry_run</code> flags and enforces CI quality gates.
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section">
+        <h2>Quick Start</h2>
+        <p>Run against any Node.js or Python MCP server directly with <code>npx</code> or enforce CI gates with <code>--strict --json</code>:</p>
+        <pre class="code-block"><code># Lint a Node.js MCP server
+npx @pranav-nexus/mcp-verify run "node ./server.js"
+
+# Lint a Python MCP server in CI strict JSON mode
+npx @pranav-nexus/mcp-verify run --strict --json "python server.py"</code></pre>
+      </section>
+    </article>
+
+    <section class="project-section">
+      <h2>More Projects by Pranav H</h2>
+      <div class="more-projects">
+        <a href="../playwright-trace-doctor/" class="more-card">
+          <h3>Playwright Trace Doctor</h3>
+          <p>Sub-5ms diagnostic &amp; self-healing intelligence engine for Playwright trace.zip archives.</p>
+        </a>
+        <a href="../antigravity-skill-porter/" class="more-card">
+          <h3>Antigravity Skill Porter</h3>
+          <p>Deterministic transpiler porting Claude Code and Cursor skills into Google Antigravity multi-agent plugins.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__bg">
+      <div class="footer__container" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 2rem 0;">
+        <p class="footer__title" style="margin-bottom: 0.25rem;">Pranav H</p>
+        <span class="footer__subtitle">Automation &amp; AI Systems Engineer</span>
+        <p class="footer__copy" style="margin-top: 1rem;">&copy; Copyright : PRANAV H · <a href="../../" style="color: inherit; text-decoration: underline;">pranav-nexus.github.io</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const themeButton = document.getElementById('theme-button');
+      const darkTheme = 'dark-theme';
+      const iconTheme = 'uil-sun';
+      if (localStorage.getItem('selected-theme') === 'dark') {
+        document.body.classList.add(darkTheme);
+        themeButton.classList.add(iconTheme);
+      }
+      themeButton.addEventListener('click', function () {
+        document.body.classList.toggle(darkTheme);
+        themeButton.classList.toggle(iconTheme);
+        localStorage.setItem('selected-theme', document.body.classList.contains(darkTheme) ? 'dark' : 'light');
+      });
+    })();
+  </script>
+</body>
+
+</html>

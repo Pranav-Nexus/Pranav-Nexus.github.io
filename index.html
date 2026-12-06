@@ -16,6 +16,12 @@
   <meta property="og:url" content="https://pranav-nexus.github.io/" />
   <meta property="og:image" content="https://pranav-nexus.github.io/assets/img/profile.webp" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pranav H Portfolio" />
+  <meta property="og:image:alt" content="Pranav H - Automation &amp; AI Systems Engineer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pranav H | Automation &amp; AI Systems Engineer" />
+  <meta name="twitter:description" content="Specializing in Agentic Workflows, Model Context Protocols (MCPs), and enterprise AI test intelligence." />
+  <meta name="twitter:image" content="https://pranav-nexus.github.io/assets/img/profile.webp" />
   <link rel="canonical" href="https://pranav-nexus.github.io/" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
@@ -27,25 +33,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://us.i.posthog.com" />
-  <link rel="preconnect" href="https://us-assets.i.posthog.com" />
-
-  <!-- PostHog Analytics & Session Replay -->
-  <script>
-    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-
-    // Paste your PostHog Project API Key from https://us.posthog.com below:
-    window.POSTHOG_KEY = window.POSTHOG_KEY || 'phc_YOUR_PROJECT_API_KEY';
-    if (window.POSTHOG_KEY && window.POSTHOG_KEY !== 'phc_YOUR_PROJECT_API_KEY') {
-      posthog.init(window.POSTHOG_KEY, {
-        api_host: 'https://us.i.posthog.com',
-        person_profiles: 'identified_only',
-        session_recording: {
-          maskAllInputs: false
-        }
-      });
-    }
-  </script>
 
   <!-- LCP Image Preload -->
   <link rel="preload" as="image" href="assets/img/profile.webp" />
@@ -301,65 +288,98 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Pranav H",
-    "jobTitle": "Automation Engineer (QA & AI) I",
-    "url": "https://pranav-nexus.github.io/",
-    "sameAs": [
-      "https://www.linkedin.com/in/pranav-h-a08744250/",
-      "https://github.com/Pranav-Nexus",
-      "https://www.instagram.com/prxnxv10_05/",
-      "https://scholar.google.com/citations?user=q8cW1AQAAAAJ",
-      "https://medium.com/@pranav.03.h"
-    ],
-    "image": "https://pranav-nexus.github.io/assets/img/profile.webp",
-    "description": "Automation & AI Systems Engineer specializing in Agentic Workflows, Model Context Protocol (MCP), and enterprise LLMOps. Q2 2026 ALPHA GEEK & Q1 2026 GEM Awardee at Envestnet.",
-    "worksFor": [
+    "@graph": [
       {
-        "@type": "Organization",
-        "name": "Envestnet"
+        "@type": "WebSite",
+        "@id": "https://pranav-nexus.github.io/#website",
+        "url": "https://pranav-nexus.github.io/",
+        "name": "Pranav H Portfolio",
+        "publisher": {
+          "@id": "https://pranav-nexus.github.io/#person"
+        }
       },
       {
-        "@type": "Organization",
-        "name": "Future AGI"
+        "@type": "ProfilePage",
+        "@id": "https://pranav-nexus.github.io/#profilepage",
+        "url": "https://pranav-nexus.github.io/",
+        "name": "Pranav H | Automation & AI Systems Engineer",
+        "isPartOf": {
+          "@id": "https://pranav-nexus.github.io/#website"
+        },
+        "mainEntity": {
+          "@id": "https://pranav-nexus.github.io/#person"
+        },
+        "dateModified": "2026-12-06"
       },
       {
-        "@type": "Organization",
-        "name": "AVIVO"
+        "@type": "Person",
+        "@id": "https://pranav-nexus.github.io/#person",
+        "name": "Pranav H",
+        "alternateName": [
+          "Pranav Hariharan",
+          "Pranav-Nexus",
+          "prxnxv10_05"
+        ],
+        "jobTitle": "Automation Engineer (QA & AI) I",
+        "url": "https://pranav-nexus.github.io/",
+        "sameAs": [
+          "https://www.linkedin.com/in/pranav-h-a08744250/",
+          "https://github.com/Pranav-Nexus",
+          "https://www.instagram.com/prxnxv10_05/",
+          "https://scholar.google.com/citations?user=q8cW1AQAAAAJ",
+          "https://medium.com/@pranav.03.h",
+          "https://nexussss.substack.com/"
+        ],
+        "image": "https://pranav-nexus.github.io/assets/img/profile.webp",
+        "description": "Automation & AI Systems Engineer specializing in Agentic Workflows, Model Context Protocol (MCP), and enterprise LLMOps. Q2 2026 ALPHA GEEK & Q1 2026 GEM Awardee at Envestnet.",
+        "worksFor": [
+          {
+            "@type": "Organization",
+            "name": "Envestnet"
+          },
+          {
+            "@type": "Organization",
+            "name": "Future AGI"
+          },
+          {
+            "@type": "Organization",
+            "name": "AVIVO"
+          }
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Amrita Vishwa Vidyapeetham"
+        },
+        "award": [
+          "Envestnet Q2 2026 ALPHA GEEK Award",
+          "Envestnet Q1 2026 GEM Award",
+          "Envestnet Q1 2026 Learning Champion",
+          "Audience Choice Award - Bodhi Public Speaking"
+        ],
+        "knowsAbout": [
+          "Model Context Protocols (MCP)",
+          "Agentic Workflows",
+          "LLMOps",
+          "DeepEval",
+          "RAGAS",
+          "Playwright",
+          "Selenium",
+          "Test Intelligence",
+          "Python",
+          "TypeScript",
+          "LangChain",
+          "LlamaIndex",
+          "Quality Assurance",
+          "Machine Learning",
+          "Cloud Computing"
+        ]
       }
-    ],
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Amrita Vishwa Vidyapeetham"
-    },
-    "award": [
-      "Envestnet Q2 2026 ALPHA GEEK Award",
-      "Envestnet Q1 2026 GEM Award",
-      "Envestnet Q1 2026 Learning Champion",
-      "Audience Choice Award - Bodhi Public Speaking"
-    ],
-    "knowsAbout": [
-      "Model Context Protocols (MCP)",
-      "Agentic Workflows",
-      "LLMOps",
-      "DeepEval",
-      "RAGAS",
-      "Playwright",
-      "Selenium",
-      "Test Intelligence",
-      "Python",
-      "TypeScript",
-      "LangChain",
-      "LlamaIndex",
-      "Quality Assurance",
-      "Machine Learning",
-      "Cloud Computing"
     ]
   }
   </script>
 </head>
 
-<body oncontextmenu="return false">
+<body>
   <header class="header" id="header">
     <nav class="nav container">
       <a href="#about" class="nav__logo">Pranav</a>
@@ -485,8 +505,8 @@
           </div>
           <div class="home__data">
             <h1 class="home__title">Hi, I'm Pranav H</h1>
-            <h2 class="home__subtitle">
-              Automation & AI Systems Engineer | Agentic Workflows & MCPs
+            <h2 class="home__subtitle" style="min-height: 1.5em;">
+              <span id="home-typing">Automation &amp; AI Systems Engineer | Agentic Workflows &amp; MCPs</span>
             </h2>
             <p class="home__description">
               Specializing in Agentic Workflows, Model Context Protocols (MCPs), and LLMOps. Engineering autonomous testing agents, AI evaluation benchmarks, and enterprise reliability.
@@ -941,9 +961,9 @@
               </div>
               <div class="awards-grid">
                 <!-- Award 1: Alpha Geek -->
-                <div class="award-card award-card--geek" data-award-inspect="Q2 2026 ALPHA GEEK Award" onclick="openCertLightbox('assets/img/Q2 Alpha Geek Award.png', 'Q2 2026 ALPHA GEEK Award', 'Awarded by Envestnet for engineering and deploying an autonomous Merge Request (MR) Code Review Agent that catches edge cases and slashes manual review overhead.', 'ENVESTNET CORPORATE HONOR · Q2 2026')">
+                <div class="award-card award-card--geek" data-award-inspect="Q2 2026 ALPHA GEEK Award" onclick="openCertLightbox('assets/img/q2-alpha-geek-award.webp', 'Q2 2026 ALPHA GEEK Award', 'Awarded by Envestnet for engineering and deploying an autonomous Merge Request (MR) Code Review Agent that catches edge cases and slashes manual review overhead.', 'ENVESTNET CORPORATE HONOR · Q2 2026')">
                   <div class="award-card__img-wrap">
-                    <img width="1285" height="926" src="assets/img/Q2 Alpha Geek Award.png" alt="Envestnet Q2 2026 ALPHA GEEK Award Certificate" loading="lazy" decoding="async" />
+                    <img width="1280" height="922" src="assets/img/q2-alpha-geek-award.webp" alt="Envestnet Q2 2026 ALPHA GEEK Award Certificate" loading="lazy" decoding="async" />
                     <div class="award-card__overlay">
                       <i class="uil uil-search-plus"></i>
                       <span>Inspect Certificate</span>
@@ -956,9 +976,9 @@
                 </div>
 
                 <!-- Award 2: GEM Award -->
-                <div class="award-card award-card--gem" data-award-inspect="Q1 2026 GEM Award" onclick="openCertLightbox('assets/img/Q1 GEM AWARD.jpg', 'Q1 2026 GEM Award', 'Awarded by Envestnet for developing enterprise Model Context Protocols (MCPs) and Agentic Workflows that accelerated test script generation and JIRA defect monitoring.', 'ENVESTNET CORPORATE HONOR · Q1 2026')">
+                <div class="award-card award-card--gem" data-award-inspect="Q1 2026 GEM Award" onclick="openCertLightbox('assets/img/q1-gem-award.webp', 'Q1 2026 GEM Award', 'Awarded by Envestnet for developing enterprise Model Context Protocols (MCPs) and Agentic Workflows that accelerated test script generation and JIRA defect monitoring.', 'ENVESTNET CORPORATE HONOR · Q1 2026')">
                   <div class="award-card__img-wrap">
-                    <img width="1280" height="925" src="assets/img/Q1 GEM AWARD.jpg" alt="Envestnet Q1 2026 GEM Award Certificate" loading="lazy" decoding="async" />
+                    <img width="1280" height="925" src="assets/img/q1-gem-award.webp" alt="Envestnet Q1 2026 GEM Award Certificate" loading="lazy" decoding="async" />
                     <div class="award-card__overlay">
                       <i class="uil uil-search-plus"></i>
                       <span>Inspect Certificate</span>
@@ -971,9 +991,9 @@
                 </div>
 
                 <!-- Award 3: Learning Champion -->
-                <div class="award-card award-card--champion" data-award-inspect="Q1 2026 Learning Champion" onclick="openCertLightbox('assets/img/Learning Champion Q1 2026.png', 'Q1 2026 Learning Champion', 'Recognized by Envestnet for continuous technical upskilling, peer mentorship, and engineering knowledge sharing.', 'ENVESTNET CORPORATE HONOR · Q1 2026')">
+                <div class="award-card award-card--champion" data-award-inspect="Q1 2026 Learning Champion" onclick="openCertLightbox('assets/img/learning-champion-q1-2026.webp', 'Q1 2026 Learning Champion', 'Recognized by Envestnet for continuous technical upskilling, peer mentorship, and engineering knowledge sharing.', 'ENVESTNET CORPORATE HONOR · Q1 2026')">
                   <div class="award-card__img-wrap">
-                    <img width="751" height="1072" src="assets/img/Learning Champion Q1 2026.png" alt="Envestnet Q1 2026 Learning Champion Certificate" loading="lazy" decoding="async" />
+                    <img width="751" height="1072" src="assets/img/learning-champion-q1-2026.webp" alt="Envestnet Q1 2026 Learning Champion Certificate" loading="lazy" decoding="async" />
                     <div class="award-card__overlay">
                       <i class="uil uil-search-plus"></i>
                       <span>Inspect Certificate</span>
@@ -1340,7 +1360,7 @@
           }
 
           100% {
-            transform: translateX(-2208px);
+            transform: translateX(calc(-50% - 1.5rem));
           }
         }
 
@@ -1429,9 +1449,9 @@
       <div class="certifications__carousel" id="certsCarousel">
         <div class="certifications__carousel-track" id="certsTrack">
           <!-- Envestnet Q2 2026 ALPHA GEEK Award -->
-          <div class="certification__card" style="cursor: pointer;" onclick="openCertLightbox('assets/img/Q2 Alpha Geek Award.png', 'Q2 2026 ALPHA GEEK Award', 'Awarded by Envestnet for autonomous Merge Request Code Review Agent engineering.', 'ENVESTNET CORPORATE HONOR · Q2 2026')">
-            <img width="1285" height="926" loading="lazy" decoding="async"
-              src="assets/img/Q2 Alpha Geek Award.png" alt="Envestnet Q2 2026 ALPHA GEEK Award" style="width: 100%; height: 160px; object-fit: contain; margin-bottom: 1rem; border-radius: 0.5rem;" />
+          <div class="certification__card" style="cursor: pointer;" onclick="openCertLightbox('assets/img/q2-alpha-geek-award.webp', 'Q2 2026 ALPHA GEEK Award', 'Awarded by Envestnet for autonomous Merge Request Code Review Agent engineering.', 'ENVESTNET CORPORATE HONOR · Q2 2026')">
+            <img width="1280" height="922" loading="lazy" decoding="async"
+              src="assets/img/q2-alpha-geek-award.webp" alt="Envestnet Q2 2026 ALPHA GEEK Award" style="width: 100%; height: 160px; object-fit: contain; margin-bottom: 1rem; border-radius: 0.5rem;" />
             <div class="certification__card-title">
               Q2 2026 ALPHA GEEK Award
             </div>
@@ -1439,9 +1459,9 @@
           </div>
 
           <!-- Envestnet Q1 2026 GEM Award -->
-          <div class="certification__card" style="cursor: pointer;" onclick="openCertLightbox('assets/img/Q1 GEM AWARD.jpg', 'Q1 2026 GEM Award', 'Awarded by Envestnet for enterprise Model Context Protocols and Playwright test automation.', 'ENVESTNET CORPORATE HONOR · Q1 2026')">
+          <div class="certification__card" style="cursor: pointer;" onclick="openCertLightbox('assets/img/q1-gem-award.webp', 'Q1 2026 GEM Award', 'Awarded by Envestnet for enterprise Model Context Protocols and Playwright test automation.', 'ENVESTNET CORPORATE HONOR · Q1 2026')">
             <img width="1280" height="925" loading="lazy" decoding="async"
-              src="assets/img/Q1 GEM AWARD.jpg" alt="Envestnet Q1 2026 GEM Award" style="width: 100%; height: 160px; object-fit: contain; margin-bottom: 1rem; border-radius: 0.5rem;" />
+              src="assets/img/q1-gem-award.webp" alt="Envestnet Q1 2026 GEM Award" style="width: 100%; height: 160px; object-fit: contain; margin-bottom: 1rem; border-radius: 0.5rem;" />
             <div class="certification__card-title">
               Q1 2026 GEM Award
             </div>
@@ -1449,9 +1469,9 @@
           </div>
 
           <!-- Envestnet Q1 2026 Learning Champion -->
-          <div class="certification__card" style="cursor: pointer;" onclick="openCertLightbox('assets/img/Learning Champion Q1 2026.png', 'Q1 2026 Learning Champion', 'Recognized by Envestnet for continuous technical upskilling and knowledge sharing.', 'ENVESTNET CORPORATE HONOR · Q1 2026')">
+          <div class="certification__card" style="cursor: pointer;" onclick="openCertLightbox('assets/img/learning-champion-q1-2026.webp', 'Q1 2026 Learning Champion', 'Recognized by Envestnet for continuous technical upskilling and knowledge sharing.', 'ENVESTNET CORPORATE HONOR · Q1 2026')">
             <img width="751" height="1072" loading="lazy" decoding="async"
-              src="assets/img/Learning Champion Q1 2026.png" alt="Envestnet Q1 2026 Learning Champion" style="width: 100%; height: 160px; object-fit: contain; margin-bottom: 1rem; border-radius: 0.5rem;" />
+              src="assets/img/learning-champion-q1-2026.webp" alt="Envestnet Q1 2026 Learning Champion" style="width: 100%; height: 160px; object-fit: contain; margin-bottom: 1rem; border-radius: 0.5rem;" />
             <div class="certification__card-title">
               Q1 2026 Learning Champion
             </div>
@@ -1539,82 +1559,6 @@
             </a>
             <div class="certification__card-source">NASBA</div>
           </div>
-          <!-- Duplicate set for seamless infinite loop (offset to prevent simultaneous duplicates) -->
-          <div class="certification__card">
-            <a href="https://www.coursera.org/account/accomplishments/professional-cert/UUGN9K213BRN" target="_blank"
-              rel="noopener" style="display: block; width: 100%;">
-              <img width="1188" height="915" loading="lazy" decoding="async"
-                src="assets/img/IBM AI Engineering Professional Certificate.webp"
-                alt="IBM AI Engineering Professional Certificate" />
-            </a>
-            <a href="https://www.coursera.org/account/accomplishments/professional-cert/UUGN9K213BRN" target="_blank"
-              rel="noopener" class="certification__card-title">
-              IBM AI Engineering Professional Certificate
-            </a>
-            <div class="certification__card-source">Coursera</div>
-          </div>
-          <div class="certification__card">
-            <a href="https://www.coursera.org/account/accomplishments/verify/VI0440XQ6DKA" target="_blank"
-              rel="noopener" style="display: block; width: 100%;">
-              <img width="1183" height="913" loading="lazy" decoding="async"
-                src="assets/img/Introduction to Generative AI.webp" alt="Introduction to Generative AI: Google Cloud" />
-            </a>
-            <a href="https://www.coursera.org/account/accomplishments/verify/VI0440XQ6DKA" target="_blank"
-              rel="noopener" class="certification__card-title">
-              Introduction to Generative AI: Google Cloud
-            </a>
-            <div class="certification__card-source">Coursera</div>
-          </div>
-          <div class="certification__card">
-            <a href="https://www.coursera.org/account/accomplishments/verify/SN78KRCALVMK" target="_blank"
-              rel="noopener" style="display: block; width: 100%;">
-              <img width="1182" height="916" loading="lazy" decoding="async"
-                src="assets/img/Introduction to Data Analytics in Google Cloud.webp"
-                alt="Introduction to Data Analytics in Google Cloud" />
-            </a>
-            <a href="https://www.coursera.org/account/accomplishments/verify/SN78KRCALVMK" target="_blank"
-              rel="noopener" class="certification__card-title">
-              Introduction to Data Analytics in Google Cloud
-            </a>
-            <div class="certification__card-source">Coursera</div>
-          </div>
-          <div class="certification__card">
-            <a href="https://www.credly.com/badges/8f5363c5-fec7-411e-86b7-d14742ef247b/linked_in_profile"
-              target="_blank" rel="noopener" style="display: block; width: 100%;">
-              <img width="680" height="680" loading="lazy" decoding="async"
-                src="assets/img/Google Project Management Professional Certificate (v2).webp"
-                alt="Google Project Management Professional Certificate (v2)" />
-            </a>
-            <a href="https://www.credly.com/badges/8f5363c5-fec7-411e-86b7-d14742ef247b/linked_in_profile"
-              target="_blank" rel="noopener" class="certification__card-title">
-              Google Project Management Professional Certificate (v2)
-            </a>
-            <div class="certification__card-source">Google / Coursera</div>
-          </div>
-          <!-- Software Testing Foundations: Test Techniques - CompTIA (Duplicate) -->
-          <div class="certification__card">
-            <a href="https://www.comptia.org/" target="_blank" rel="noopener" style="display: block; width: 100%;">
-              <img width="802" height="620" loading="lazy" decoding="async"
-                src="assets/img/CompTIA_Software_Testing_Foundations_Test_Techniques.webp"
-                alt="Software Testing Foundations: Test Techniques - CompTIA" />
-            </a>
-            <a href="https://www.comptia.org/" target="_blank" rel="noopener" class="certification__card-title">
-              Software Testing Foundations: Test Techniques (CompTIA)
-            </a>
-            <div class="certification__card-source">CompTIA</div>
-          </div>
-          <!-- Software Testing Foundations: Test Techniques - NASBA (Duplicate) -->
-          <div class="certification__card">
-            <a href="https://www.nasba.org/" target="_blank" rel="noopener" style="display: block; width: 100%;">
-              <img width="802" height="620" loading="lazy" decoding="async"
-                src="assets/img/NASBA_Software_Testing_Foundations_Test_Techniques.webp"
-                alt="Software Testing Foundations: Test Techniques - NASBA" />
-            </a>
-            <a href="https://www.nasba.org/" target="_blank" rel="noopener" class="certification__card-title">
-              Software Testing Foundations: Test Techniques (NASBA)
-            </a>
-            <div class="certification__card-source">NASBA</div>
-          </div>
         </div>
       </div>
       <div class="certifications__controls">
@@ -1630,6 +1574,16 @@
         const certsTrack = document.getElementById('certsTrack');
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
+
+        // Clone original cards at runtime for seamless infinite loop without duplicating SEO links in HTML
+        Array.from(certsTrack.children).forEach((card) => {
+          const clone = card.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          clone.querySelectorAll('a, button, [tabindex]').forEach((el) => {
+            el.setAttribute('tabindex', '-1');
+          });
+          certsTrack.appendChild(clone);
+        });
         let currentTranslate = 0;
         const cardWidth = 368; // 320px card + 48px gap
         let autoScrollTimeout;
@@ -2049,47 +2003,41 @@
         });
     });
 
-    // Typing effect for Home title
+    // Typing effect for Home subtitle (keeps static H1 intact for SEO)
     document.addEventListener('DOMContentLoaded', function () {
-      const titleElement = document.querySelector('.home__title');
+      const subtitleElement = document.getElementById('home-typing');
+      if (!subtitleElement) return;
       const phrases = [
-        "Hi, I'm Pranav H",
+        "Automation & AI Systems Engineer | Agentic Workflows & MCPs",
         "AI Systems & Automation",
         "Agentic Workflows & MCPs",
+        "Enterprise LLMOps & Evals",
         "ALPHA GEEK & GEM Awardee",
-        "Building Reliable AI Systems",
-        "I love to code.py"
+        "Building Reliable AI Systems"
       ];
       let phraseIndex = 0;
-      let charIndex = 0;
-      const typingSpeed = 70; // milliseconds per character
-      const erasingSpeed = 50; // milliseconds per character
-      const pauseTime = 1500; // milliseconds to pause between phrases
+      let charIndex = phrases[0].length;
+      const typingSpeed = 65;
+      const erasingSpeed = 40;
+      const pauseTime = 1800;
 
-      // Initial setup: clear the existing title content
-      titleElement.textContent = '';
       const cursorSpan = document.createElement('span');
       cursorSpan.classList.add('typing-cursor');
-      titleElement.appendChild(cursorSpan);
+      subtitleElement.appendChild(cursorSpan);
 
-      // Start the typing animation sequence
-      setTimeout(type, 500); // Initial delay before typing starts
+      setTimeout(erase, pauseTime);
 
       function type() {
         if (charIndex < phrases[phraseIndex].length) {
-          // Typing
-          titleElement.textContent = phrases[phraseIndex].substring(0, charIndex + 1);
+          subtitleElement.textContent = phrases[phraseIndex].substring(0, charIndex + 1);
           charIndex++;
-          // Re-append cursor after updating textContent
-          if (!titleElement.querySelector('.typing-cursor')) {
-            titleElement.appendChild(cursorSpan);
+          if (!subtitleElement.contains(cursorSpan)) {
+            subtitleElement.appendChild(cursorSpan);
           }
           setTimeout(type, typingSpeed);
         } else {
-          // Typing complete, now pause and start erasing
-          // Remove cursor temporarily for pause
-          if (titleElement.querySelector('.typing-cursor')) {
-            titleElement.querySelector('.typing-cursor').remove();
+          if (subtitleElement.contains(cursorSpan)) {
+            cursorSpan.remove();
           }
           setTimeout(erase, pauseTime);
         }
@@ -2097,20 +2045,16 @@
 
       function erase() {
         if (charIndex > 0) {
-          // Erasing
-          titleElement.textContent = phrases[phraseIndex].substring(0, charIndex - 1);
+          subtitleElement.textContent = phrases[phraseIndex].substring(0, charIndex - 1);
           charIndex--;
-          // Re-append cursor after updating textContent
-          if (!titleElement.querySelector('.typing-cursor')) {
-            titleElement.appendChild(cursorSpan);
+          if (!subtitleElement.contains(cursorSpan)) {
+            subtitleElement.appendChild(cursorSpan);
           }
           setTimeout(erase, erasingSpeed);
         } else {
-          // Erasing complete, move to next phrase and start typing
-          phraseIndex = (phraseIndex + 1) % phrases.length; // Cycle through phrases
-          // Ensure cursor is present before typing starts
-          if (!titleElement.querySelector('.typing-cursor')) {
-            titleElement.appendChild(cursorSpan);
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+          if (!subtitleElement.contains(cursorSpan)) {
+            subtitleElement.appendChild(cursorSpan);
           }
           setTimeout(type, typingSpeed);
         }
